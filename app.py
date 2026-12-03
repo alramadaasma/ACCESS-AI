@@ -4,9 +4,9 @@ import pandas as pd
 import altair as alt
 from html import escape
 
-# ======================================
+# =====================================
 # ACCESS AI - PAGE CONFIGURATION
-# ======================================
+# =====================================
 
 st.set_page_config(
     page_title="ACCESS AI",
@@ -15,24 +15,64 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ======================================
-# CUSTOM DARK THEME
-# ======================================
+# =====================================
+# ACCESS AI - COMPLETE DARK THEME
+# =====================================
 
 st.markdown("""
 <style>
+
+/* Main Background */
+
+html, body {
+    background-color: #0B1020 !important;
+}
+
 .stApp {
-    background-color: #0B1020;
+    background-color: #0B1020 !important;
     color: #F8FAFC;
 }
 
+[data-testid="stAppViewContainer"] {
+    background-color: #0B1020 !important;
+}
+
+/* TOP HEADER - REMOVE WHITE COLOR */
+
+[data-testid="stHeader"] {
+    background-color: #0B1020 !important;
+    color: #F8FAFC !important;
+}
+
+[data-testid="stToolbar"] {
+    background-color: #0B1020 !important;
+    color: #F8FAFC !important;
+}
+
+[data-testid="stHeader"] button {
+    color: #F8FAFC !important;
+}
+
+[data-testid="stHeader"] svg {
+    fill: none;
+    stroke: #F8FAFC;
+}
+
+[data-testid="stDecoration"] {
+    display: none !important;
+}
+
+/* Sidebar */
+
 [data-testid="stSidebar"] {
-    background-color: #151B30;
+    background-color: #151B30 !important;
 }
 
 [data-testid="stSidebar"] * {
     color: #E2E8F0;
 }
+
+/* Titles and Text */
 
 h1, h2, h3 {
     color: #FFFFFF !important;
@@ -43,15 +83,19 @@ h1, h2, h3 {
     color: #E2E8F0;
 }
 
-hr, [data-testid="stDivider"] {
+/* Remove White Divider Lines */
+
+hr,
+[data-testid="stDivider"] {
     display: none !important;
 }
 
-/* Metric cards */
+/* Statistic Cards */
+
 [data-testid="stMetric"] {
     background-color: #1C2540;
     border: 1px solid #334155;
-    padding: 20px;
+    padding: 22px;
     border-radius: 16px;
 }
 
@@ -63,23 +107,25 @@ hr, [data-testid="stDivider"] {
     color: #CBD5E1;
 }
 
-/* Purple buttons */
+/* Purple Buttons */
+
 div.stButton > button {
     background-color: #7C3AED;
-    color: white;
+    color: #FFFFFF;
     border: none;
     border-radius: 12px;
-    padding: 10px 24px;
     font-weight: 600;
+    padding: 10px 24px;
 }
 
 div.stButton > button:hover {
     background-color: #6D28D9;
-    color: white;
+    color: #FFFFFF;
     border: none;
 }
 
-/* Input fields */
+/* Input Fields */
+
 div[data-baseweb="input"],
 div[data-baseweb="input"] input {
     background-color: #18223A;
@@ -96,10 +142,13 @@ div[data-baseweb="select"] > div {
     color: #FFFFFF;
 }
 
-/* Header */
+/* Custom Header */
+
 .access-header {
     background: linear-gradient(
-        120deg, #18213D, #27204B
+        120deg,
+        #18213D,
+        #27204B
     );
     border: 1px solid #37365A;
     border-radius: 20px;
@@ -109,19 +158,27 @@ div[data-baseweb="select"] > div {
 
 .access-header h1 {
     margin: 0;
+    color: #FFFFFF;
 }
 
 .access-subtitle {
     color: #B8C4DB;
-    margin-top: 10px;
     font-size: 16px;
+    margin-top: 10px;
 }
+
+/* Captions */
+
+[data-testid="stCaptionContainer"] {
+    color: #94A3B8;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
-# ======================================
+# =====================================
 # SIDEBAR NAVIGATION
-# ======================================
+# =====================================
 
 st.sidebar.title("🛡️ ACCESS AI")
 st.sidebar.caption("Login Anomaly Detection")
@@ -140,9 +197,9 @@ st.sidebar.markdown(
     "Cybersecurity Educational Project"
 )
 
-# ======================================
-# SAMPLE DATA
-# ======================================
+# =====================================
+# SAMPLE LOGIN DATA
+# =====================================
 
 logins = [
     {
@@ -167,15 +224,18 @@ logins = [
     }
 ]
 
-# ======================================
+# =====================================
 # RISK CLASSIFICATION
-# ======================================
+# =====================================
 
 def calculate_risk(failed, hour):
+
     if failed >= 5 and hour < 5:
         return "High"
+
     elif failed >= 5 or hour < 5:
         return "Medium"
+
     return "Low"
 
 
@@ -203,9 +263,9 @@ high = int(
     (df["Risk Level"] == "High").sum()
 )
 
-# ======================================
+# =====================================
 # DARK TABLE FUNCTION
-# ======================================
+# =====================================
 
 def show_dark_table(data):
 
@@ -240,6 +300,7 @@ def show_dark_table(data):
 
     table_html = f"""
     <style>
+
     .access-table-wrap {{
         border: 1px solid #334155;
         border-radius: 14px;
@@ -274,6 +335,7 @@ def show_dark_table(data):
     .access-table tr:hover td {{
         background: #253052;
     }}
+
     </style>
 
     <div class="access-table-wrap">
@@ -295,20 +357,33 @@ def show_dark_table(data):
 
     st.html(table_html)
 
-# ======================================
+# =====================================
 # DARK ALERT FUNCTION
-# ======================================
+# =====================================
 
 def show_alert(message, risk="High"):
 
     colors = {
-        "High": ("#321B30", "#A34865", "#FECACA"),
-        "Medium": ("#352B18", "#B78B32", "#FDE68A"),
-        "Low": ("#142F2A", "#287A60", "#A7F3D0")
+        "High": (
+            "#321B30",
+            "#A34865",
+            "#FECACA"
+        ),
+        "Medium": (
+            "#352B18",
+            "#B78B32",
+            "#FDE68A"
+        ),
+        "Low": (
+            "#142F2A",
+            "#287A60",
+            "#A7F3D0"
+        )
     }
 
     bg, border, text = colors.get(
-        risk, colors["Medium"]
+        risk,
+        colors["Medium"]
     )
 
     safe_message = escape(str(message))
@@ -328,9 +403,9 @@ def show_alert(message, risk="High"):
     </div>
     """)
 
-# ======================================
-# DASHBOARD PAGE
-# ======================================
+# =====================================
+# PAGE 1 - DASHBOARD
+# =====================================
 
 if page == "Dashboard":
 
@@ -353,6 +428,7 @@ if page == "Dashboard":
     c4.metric("High Risk", high)
 
     st.write("")
+
     st.subheader("📊 Login Risk Overview")
 
     risk_counts = (
@@ -365,7 +441,11 @@ if page == "Dashboard":
     )
 
     chart_data = pd.DataFrame({
-        "Risk Level": ["Low", "Medium", "High"],
+        "Risk Level": [
+            "Low",
+            "Medium",
+            "High"
+        ],
         "Count": [
             int(risk_counts["Low"]),
             int(risk_counts["Medium"]),
@@ -394,7 +474,11 @@ if page == "Dashboard":
             color=alt.Color(
                 "Risk Level:N",
                 scale=alt.Scale(
-                    domain=["Low", "Medium", "High"],
+                    domain=[
+                        "Low",
+                        "Medium",
+                        "High"
+                    ],
                     range=[
                         "#22C55E",
                         "#F59E0B",
@@ -421,9 +505,13 @@ if page == "Dashboard":
         )
     )
 
-    st.altair_chart(chart, width="stretch")
+    st.altair_chart(
+        chart,
+        width="stretch"
+    )
 
     st.write("")
+
     st.subheader("📋 Recent Login Activity")
 
     show_dark_table(df)
@@ -431,26 +519,30 @@ if page == "Dashboard":
     st.subheader("🛡️ Security Status")
 
     if high > 0:
+
         show_alert(
             f"🚨 {high} high-risk login attempts require review.",
             "High"
         )
+
     else:
+
         show_alert(
             "✅ No high-risk indicators found.",
             "Low"
         )
 
-# ======================================
-# ANALYZE LOGIN PAGE
-# ======================================
+# =====================================
+# PAGE 2 - ANALYZE LOGIN
+# =====================================
 
 elif page == "Analyze Login":
 
     st.title("🔍 Analyze Login")
 
     st.write(
-        "Enter login details to evaluate the risk level."
+        "Enter login details to evaluate "
+        "the risk level."
     )
 
     with st.container(border=True):
@@ -541,27 +633,38 @@ elif page == "Analyze Login":
                 )
 
                 st.write(
-                    "No indicators found under the current rules."
+                    "No indicators found under "
+                    "the current rules."
                 )
 
-# ======================================
-# LOGIN ACTIVITY PAGE
-# ======================================
+# =====================================
+# PAGE 3 - LOGIN ACTIVITY
+# =====================================
 
 elif page == "Login Activity":
 
     st.title("📋 Login Activity")
 
-    st.write("Review simulated login records.")
+    st.write(
+        "Review simulated login records."
+    )
 
     risk_filter = st.selectbox(
         "Filter by Risk Level",
-        ["All", "Low", "Medium", "High"]
+        [
+            "All",
+            "Low",
+            "Medium",
+            "High"
+        ]
     )
 
     if risk_filter == "All":
+
         filtered_df = df
+
     else:
+
         filtered_df = df[
             df["Risk Level"] == risk_filter
         ]
@@ -573,17 +676,21 @@ elif page == "Login Activity":
         len(filtered_df)
     )
 
-    st.caption("All login records are simulated.")
+    st.caption(
+        "All login records are simulated."
+    )
 
-# ======================================
-# SECURITY ALERTS PAGE
-# ======================================
+# =====================================
+# PAGE 4 - SECURITY ALERTS
+# =====================================
 
 elif page == "Security Alerts":
 
     st.title("🚨 Security Alerts")
 
-    st.write("Review unusual login activity.")
+    st.write(
+        "Review unusual login activity."
+    )
 
     alerts = df[
         df["Risk Level"].isin(
@@ -609,7 +716,9 @@ elif page == "Security Alerts":
 
             with st.container(border=True):
 
-                st.subheader(f"👤 {row['User']}")
+                st.subheader(
+                    f"👤 {row['User']}"
+                )
 
                 st.write(
                     "**Failed Attempts:**",
@@ -640,9 +749,9 @@ elif page == "Security Alerts":
                         "Medium"
                     )
 
-# ======================================
+# =====================================
 # FOOTER
-# ======================================
+# =====================================
 
 st.write("")
 
